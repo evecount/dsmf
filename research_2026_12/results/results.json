@@ -1,0 +1,795 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train_contexts": 40,
+    "heldout_contexts": 20,
+    "points_per_context": 60,
+    "x_uniform": [
+      -6,
+      6
+    ],
+    "context_dim": 3,
+    "context_distribution": "standard normal, independent of x",
+    "train_noise_sd": 0.01,
+    "heldout_targets": "clean",
+    "granular_centres": [
+      -3.0,
+      -3.0,
+      -1.5,
+      -1.5,
+      0.0,
+      0.0,
+      1.5,
+      1.5,
+      3.0,
+      3.0
+    ],
+    "granular_widths": [
+      0.3,
+      0.9,
+      0.3,
+      0.9,
+      0.3,
+      0.9,
+      0.3,
+      0.9,
+      0.3,
+      0.9
+    ],
+    "optimizer_granular": "full-batch Adam, lr=0.03, 1200 iterations, all models",
+    "gate_recovery": "plain SGD, lr=0.5 (stable, no centre overshoot), MSE to target 1, threshold 0.9, max 100000 steps",
+    "tuning": "none per model after outcomes; shared budget is a limitation"
+  },
+  "legacy": {
+    "limit_at_0_approx_f_1e-9": 0.854187327353702,
+    "f_0": 0.9129364154856906,
+    "smooth_hump_x_grid": 1.6389999999935494,
+    "smooth_hump_value": 0.9378802402851028,
+    "f_minus_30": 0.7500000000000234,
+    "f_plus_30": 0.9180354915831836,
+    "min_raw_before_relu_on_grid": 0.7500472376448176,
+    "relu_noop_on_grid": true,
+    "recursion_in_forward": false,
+    "note": "n_recursion is absent from the May forward formula (source read, b635714)."
+  },
+  "dsmf_n": {
+    "characterisation": {
+      "2.0": {
+        "central_slope": 0.2704941767173316,
+        "slope_matched_k": 1.0819767068693265,
+        "crossover_abs_x": 2.4542014875782936,
+        "derivative_ratio_vs_slope_matched": {
+          "1": 0.9863614849418121,
+          "3": 1.0273181969606517,
+          "5": 1.1868451667835602
+        }
+      },
+      "4.0": {
+        "central_slope": 0.3282588213748328,
+        "slope_matched_k": 1.3130352854993312,
+        "crossover_abs_x": 2.1649760845882264,
+        "derivative_ratio_vs_slope_matched": {
+          "1": 0.9575434697515838,
+          "3": 1.16583691817726,
+          "5": 2.0285320835662826
+        }
+      },
+      "8.0": {
+        "central_slope": 0.5186573603637741,
+        "slope_matched_k": 2.0746294414550963,
+        "crossover_abs_x": 1.5386953208092322,
+        "derivative_ratio_vs_slope_matched": {
+          "1": 0.9324705349656701,
+          "3": 2.324591739742883,
+          "5": 15.82100932698949
+        }
+      },
+      "16.0": {
+        "central_slope": 1.0006711504016823,
+        "slope_matched_k": 4.002684601606729,
+        "crossover_abs_x": 0.8329555545768834,
+        "derivative_ratio_vs_slope_matched": {
+          "1": 1.0541429197303607,
+          "3": 21.21200327141595,
+          "5": 4878.658830211461
+        }
+      }
+    },
+    "recovery": [
+      {
+        "a": 2.0,
+        "start": -3.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": 97,
+        "final_x": 2.073304071502423
+      },
+      {
+        "a": 2.0,
+        "start": -3.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 103,
+        "final_x": 2.205142180915928
+      },
+      {
+        "a": 2.0,
+        "start": -3.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": 93,
+        "final_x": 2.034051584389347
+      },
+      {
+        "a": 2.0,
+        "start": -5.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": 254,
+        "final_x": 2.0787055027645454
+      },
+      {
+        "a": 2.0,
+        "start": -5.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 238,
+        "final_x": 2.2016427860421937
+      },
+      {
+        "a": 2.0,
+        "start": -5.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": 269,
+        "final_x": 2.0367260053912193
+      },
+      {
+        "a": 2.0,
+        "start": -8.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": 3591,
+        "final_x": 2.0776484369407875
+      },
+      {
+        "a": 2.0,
+        "start": -8.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 3081,
+        "final_x": 2.2011613524425884
+      },
+      {
+        "a": 2.0,
+        "start": -8.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": 4994,
+        "final_x": 2.0363595041796083
+      },
+      {
+        "a": 4.0,
+        "start": -3.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": 87,
+        "final_x": 1.7746826996018104
+      },
+      {
+        "a": 4.0,
+        "start": -3.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 103,
+        "final_x": 2.205142180915928
+      },
+      {
+        "a": 4.0,
+        "start": -3.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": 80,
+        "final_x": 1.6835195173113304
+      },
+      {
+        "a": 4.0,
+        "start": -5.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": 319,
+        "final_x": 1.7722096101970792
+      },
+      {
+        "a": 4.0,
+        "start": -5.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 238,
+        "final_x": 2.2016427860421937
+      },
+      {
+        "a": 4.0,
+        "start": -5.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": 468,
+        "final_x": 1.6850732527687926
+      },
+      {
+        "a": 4.0,
+        "start": -8.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": 5454,
+        "final_x": 1.7672548643846366
+      },
+      {
+        "a": 4.0,
+        "start": -8.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 3081,
+        "final_x": 2.2011613524425884
+      },
+      {
+        "a": 4.0,
+        "start": -8.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": 21219,
+        "final_x": 1.6808475796174434
+      },
+      {
+        "a": 8.0,
+        "start": -3.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": 98,
+        "final_x": 1.1302482987950477
+      },
+      {
+        "a": 8.0,
+        "start": -3.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 103,
+        "final_x": 2.205142180915928
+      },
+      {
+        "a": 8.0,
+        "start": -3.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": 140,
+        "final_x": 1.0694195899084775
+      },
+      {
+        "a": 8.0,
+        "start": -5.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": 906,
+        "final_x": 1.145021929486356
+      },
+      {
+        "a": 8.0,
+        "start": -5.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 238,
+        "final_x": 2.2016427860421937
+      },
+      {
+        "a": 8.0,
+        "start": -5.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": 7460,
+        "final_x": 1.0703763547368734
+      },
+      {
+        "a": 8.0,
+        "start": -8.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": 20119,
+        "final_x": 1.1356852754487656
+      },
+      {
+        "a": 8.0,
+        "start": -8.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 3081,
+        "final_x": 2.2011613524425884
+      },
+      {
+        "a": 8.0,
+        "start": -8.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": null,
+        "final_x": -7.986974373439967
+      },
+      {
+        "a": 16.0,
+        "start": -3.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": 996,
+        "final_x": 0.5768108919405648
+      },
+      {
+        "a": 16.0,
+        "start": -3.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 103,
+        "final_x": 2.205142180915928
+      },
+      {
+        "a": 16.0,
+        "start": -3.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": 10250,
+        "final_x": 0.5498889162513162
+      },
+      {
+        "a": 16.0,
+        "start": -5.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": 20469,
+        "final_x": 0.5867443873369973
+      },
+      {
+        "a": 16.0,
+        "start": -5.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 238,
+        "final_x": 2.2016427860421937
+      },
+      {
+        "a": 16.0,
+        "start": -5.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": null,
+        "final_x": -4.999184648235549
+      },
+      {
+        "a": 16.0,
+        "start": -8.0,
+        "model": "dsmf_n",
+        "steps_to_0.9": null,
+        "final_x": -7.8003388852536295
+      },
+      {
+        "a": 16.0,
+        "start": -8.0,
+        "model": "tail_matched_sigmoid",
+        "steps_to_0.9": 3081,
+        "final_x": 2.2011613524425884
+      },
+      {
+        "a": 16.0,
+        "start": -8.0,
+        "model": "slope_matched_sigmoid",
+        "steps_to_0.9": null,
+        "final_x": -7.999999995026151
+      }
+    ]
+  },
+  "granular": {
+    "recovery_exact_mixture": {
+      "runs": [
+        {
+          "seed": 0,
+          "model": "sigmoid",
+          "parameters": 2,
+          "heldout_mse": 0.010219179461328828,
+          "heldout_mae": 0.06720934032855552
+        },
+        {
+          "seed": 0,
+          "model": "static_mixture",
+          "parameters": 10,
+          "heldout_mse": 0.009825062942064576,
+          "heldout_mae": 0.06276038354101306
+        },
+        {
+          "seed": 0,
+          "model": "granular_dsmf",
+          "parameters": 40,
+          "heldout_mse": 3.653878535184961e-05,
+          "heldout_mae": 0.0027111536432647674
+        },
+        {
+          "seed": 0,
+          "model": "film_sigmoid",
+          "parameters": 8,
+          "heldout_mse": 0.004697297481351678,
+          "heldout_mae": 0.043551617730335244
+        },
+        {
+          "seed": 0,
+          "model": "mlp",
+          "parameters": 37,
+          "heldout_mse": 0.0034124660772866214,
+          "heldout_mae": 0.028288191402616222
+        },
+        {
+          "seed": 1,
+          "model": "sigmoid",
+          "parameters": 2,
+          "heldout_mse": 0.014072490618719095,
+          "heldout_mae": 0.07572169383725064
+        },
+        {
+          "seed": 1,
+          "model": "static_mixture",
+          "parameters": 10,
+          "heldout_mse": 0.01353400162849056,
+          "heldout_mae": 0.06992332950930032
+        },
+        {
+          "seed": 1,
+          "model": "granular_dsmf",
+          "parameters": 40,
+          "heldout_mse": 3.714606583910661e-06,
+          "heldout_mae": 0.001059760169962557
+        },
+        {
+          "seed": 1,
+          "model": "film_sigmoid",
+          "parameters": 8,
+          "heldout_mse": 0.00554161602258024,
+          "heldout_mae": 0.04907259471775129
+        },
+        {
+          "seed": 1,
+          "model": "mlp",
+          "parameters": 37,
+          "heldout_mse": 0.0036032013521662774,
+          "heldout_mae": 0.03766173300873266
+        },
+        {
+          "seed": 2,
+          "model": "sigmoid",
+          "parameters": 2,
+          "heldout_mse": 0.011952019356000137,
+          "heldout_mae": 0.07217926068323305
+        },
+        {
+          "seed": 2,
+          "model": "static_mixture",
+          "parameters": 10,
+          "heldout_mse": 0.01138353444101198,
+          "heldout_mae": 0.06647928268636599
+        },
+        {
+          "seed": 2,
+          "model": "granular_dsmf",
+          "parameters": 40,
+          "heldout_mse": 0.0010200653701954877,
+          "heldout_mae": 0.017547876578178048
+        },
+        {
+          "seed": 2,
+          "model": "film_sigmoid",
+          "parameters": 8,
+          "heldout_mse": 0.005917873730555151,
+          "heldout_mae": 0.05334739476877793
+        },
+        {
+          "seed": 2,
+          "model": "mlp",
+          "parameters": 37,
+          "heldout_mse": 0.0018787038391985804,
+          "heldout_mae": 0.02835087290411294
+        },
+        {
+          "seed": 3,
+          "model": "sigmoid",
+          "parameters": 2,
+          "heldout_mse": 0.014459888530302943,
+          "heldout_mae": 0.0762110678425529
+        },
+        {
+          "seed": 3,
+          "model": "static_mixture",
+          "parameters": 10,
+          "heldout_mse": 0.013559895452854815,
+          "heldout_mae": 0.06922280028678927
+        },
+        {
+          "seed": 3,
+          "model": "granular_dsmf",
+          "parameters": 40,
+          "heldout_mse": 2.7137631297724133e-06,
+          "heldout_mae": 0.0009153326748879716
+        },
+        {
+          "seed": 3,
+          "model": "film_sigmoid",
+          "parameters": 8,
+          "heldout_mse": 0.0054875764568382305,
+          "heldout_mae": 0.047984352532509836
+        },
+        {
+          "seed": 3,
+          "model": "mlp",
+          "parameters": 37,
+          "heldout_mse": 0.0029537555116121283,
+          "heldout_mae": 0.03689943905521306
+        },
+        {
+          "seed": 4,
+          "model": "sigmoid",
+          "parameters": 2,
+          "heldout_mse": 0.013719175657324095,
+          "heldout_mae": 0.07369532298584905
+        },
+        {
+          "seed": 4,
+          "model": "static_mixture",
+          "parameters": 10,
+          "heldout_mse": 0.012819671608154051,
+          "heldout_mae": 0.06707571096142508
+        },
+        {
+          "seed": 4,
+          "model": "granular_dsmf",
+          "parameters": 40,
+          "heldout_mse": 1.4406953769388566e-06,
+          "heldout_mae": 0.0008568433234799278
+        },
+        {
+          "seed": 4,
+          "model": "film_sigmoid",
+          "parameters": 8,
+          "heldout_mse": 0.0037768144616016535,
+          "heldout_mae": 0.040118000103604355
+        },
+        {
+          "seed": 4,
+          "model": "mlp",
+          "parameters": 37,
+          "heldout_mse": 0.002012943120962447,
+          "heldout_mae": 0.02786031058854268
+        }
+      ],
+      "summary": {
+        "film_sigmoid": {
+          "parameters": 8,
+          "heldout_mse_mean": 0.005084235630585391,
+          "heldout_mse_sd": 0.0008552637562857569,
+          "heldout_mae_mean": 0.04681479197059573
+        },
+        "granular_dsmf": {
+          "parameters": 40,
+          "heldout_mse_mean": 0.00021289464412759183,
+          "heldout_mse_sd": 0.0004514618016043945,
+          "heldout_mae_mean": 0.004618193277954654
+        },
+        "mlp": {
+          "parameters": 37,
+          "heldout_mse_mean": 0.0027722139802452113,
+          "heldout_mse_sd": 0.0007918763630735554,
+          "heldout_mae_mean": 0.03181210939184352
+        },
+        "sigmoid": {
+          "parameters": 2,
+          "heldout_mse_mean": 0.01288455072473502,
+          "heldout_mse_sd": 0.0017722378435847605,
+          "heldout_mae_mean": 0.07300333713548823
+        },
+        "static_mixture": {
+          "parameters": 10,
+          "heldout_mse_mean": 0.012224433214515197,
+          "heldout_mse_sd": 0.0016059908170482915,
+          "heldout_mae_mean": 0.06709230139697873
+        }
+      }
+    },
+    "independent_arctan_tanh": {
+      "runs": [
+        {
+          "seed": 0,
+          "model": "sigmoid",
+          "parameters": 2,
+          "heldout_mse": 0.02791983791311889,
+          "heldout_mae": 0.10771440891509339
+        },
+        {
+          "seed": 0,
+          "model": "static_mixture",
+          "parameters": 10,
+          "heldout_mse": 0.02811453566572933,
+          "heldout_mae": 0.10797553218157509
+        },
+        {
+          "seed": 0,
+          "model": "granular_dsmf",
+          "parameters": 40,
+          "heldout_mse": 0.0047406815350016255,
+          "heldout_mae": 0.0367696434984245,
+          "derivative_centroid_mae_vs_true_mu": 0.1450369725592327,
+          "derivative_centroid_corr_with_true_mu": 0.9666877168199925
+        },
+        {
+          "seed": 0,
+          "model": "film_sigmoid",
+          "parameters": 8,
+          "heldout_mse": 0.000605453232505041,
+          "heldout_mae": 0.02109208554237444
+        },
+        {
+          "seed": 0,
+          "model": "mlp",
+          "parameters": 37,
+          "heldout_mse": 0.0006009054217105895,
+          "heldout_mae": 0.012397707094097373
+        },
+        {
+          "seed": 1,
+          "model": "sigmoid",
+          "parameters": 2,
+          "heldout_mse": 0.040560225851229106,
+          "heldout_mae": 0.13155748635307837
+        },
+        {
+          "seed": 1,
+          "model": "static_mixture",
+          "parameters": 10,
+          "heldout_mse": 0.040569500340814635,
+          "heldout_mae": 0.1310304776871049
+        },
+        {
+          "seed": 1,
+          "model": "granular_dsmf",
+          "parameters": 40,
+          "heldout_mse": 0.00783792813179827,
+          "heldout_mae": 0.0522360098958946,
+          "derivative_centroid_mae_vs_true_mu": 0.25425519145044095,
+          "derivative_centroid_corr_with_true_mu": 0.9761625150201686
+        },
+        {
+          "seed": 1,
+          "model": "film_sigmoid",
+          "parameters": 8,
+          "heldout_mse": 0.0006641426221419925,
+          "heldout_mae": 0.021807529231705463
+        },
+        {
+          "seed": 1,
+          "model": "mlp",
+          "parameters": 37,
+          "heldout_mse": 0.0012568841519155275,
+          "heldout_mae": 0.020928347737137164
+        },
+        {
+          "seed": 2,
+          "model": "sigmoid",
+          "parameters": 2,
+          "heldout_mse": 0.04549983927494449,
+          "heldout_mae": 0.13240617814346745
+        },
+        {
+          "seed": 2,
+          "model": "static_mixture",
+          "parameters": 10,
+          "heldout_mse": 0.04586385481540909,
+          "heldout_mae": 0.13236737831384432
+        },
+        {
+          "seed": 2,
+          "model": "granular_dsmf",
+          "parameters": 40,
+          "heldout_mse": 0.004258874672591347,
+          "heldout_mae": 0.03903238667114901,
+          "derivative_centroid_mae_vs_true_mu": 0.2101636240497376,
+          "derivative_centroid_corr_with_true_mu": 0.9934930969858962
+        },
+        {
+          "seed": 2,
+          "model": "film_sigmoid",
+          "parameters": 8,
+          "heldout_mse": 0.000546265900460419,
+          "heldout_mae": 0.019552778735980065
+        },
+        {
+          "seed": 2,
+          "model": "mlp",
+          "parameters": 37,
+          "heldout_mse": 0.0013364412718406314,
+          "heldout_mae": 0.016824068573125506
+        },
+        {
+          "seed": 3,
+          "model": "sigmoid",
+          "parameters": 2,
+          "heldout_mse": 0.03420752894726064,
+          "heldout_mae": 0.1269566731720743
+        },
+        {
+          "seed": 3,
+          "model": "static_mixture",
+          "parameters": 10,
+          "heldout_mse": 0.034198622814699105,
+          "heldout_mae": 0.12726085051350722
+        },
+        {
+          "seed": 3,
+          "model": "granular_dsmf",
+          "parameters": 40,
+          "heldout_mse": 0.0025517312601844415,
+          "heldout_mae": 0.035641071190070206,
+          "derivative_centroid_mae_vs_true_mu": 0.20480029496816016,
+          "derivative_centroid_corr_with_true_mu": 0.9872221724951682
+        },
+        {
+          "seed": 3,
+          "model": "film_sigmoid",
+          "parameters": 8,
+          "heldout_mse": 0.0005462875452651547,
+          "heldout_mae": 0.019322584118867225
+        },
+        {
+          "seed": 3,
+          "model": "mlp",
+          "parameters": 37,
+          "heldout_mse": 0.00010332606728864907,
+          "heldout_mae": 0.008203343424731875
+        },
+        {
+          "seed": 4,
+          "model": "sigmoid",
+          "parameters": 2,
+          "heldout_mse": 0.030871686400182223,
+          "heldout_mae": 0.11361941780914883
+        },
+        {
+          "seed": 4,
+          "model": "static_mixture",
+          "parameters": 10,
+          "heldout_mse": 0.03136629533233512,
+          "heldout_mae": 0.11445086740990436
+        },
+        {
+          "seed": 4,
+          "model": "granular_dsmf",
+          "parameters": 40,
+          "heldout_mse": 0.0025809924697154972,
+          "heldout_mae": 0.035894061690191326,
+          "derivative_centroid_mae_vs_true_mu": 0.16887728472457203,
+          "derivative_centroid_corr_with_true_mu": 0.9868116866840447
+        },
+        {
+          "seed": 4,
+          "model": "film_sigmoid",
+          "parameters": 8,
+          "heldout_mse": 0.0005321072183269384,
+          "heldout_mae": 0.01951103338038556
+        },
+        {
+          "seed": 4,
+          "model": "mlp",
+          "parameters": 37,
+          "heldout_mse": 0.00018775418193895158,
+          "heldout_mae": 0.00967654510491981
+        }
+      ],
+      "summary": {
+        "film_sigmoid": {
+          "parameters": 8,
+          "heldout_mse_mean": 0.0005788513037399091,
+          "heldout_mse_sd": 5.542898159531475e-05,
+          "heldout_mae_mean": 0.02025720220186255
+        },
+        "granular_dsmf": {
+          "parameters": 40,
+          "heldout_mse_mean": 0.0043940416138582355,
+          "heldout_mse_sd": 0.0021610204952591987,
+          "heldout_mae_mean": 0.039914634589145924,
+          "centroid_mae_mean": 0.19662667355042868,
+          "centroid_corr_mean": 0.9820754376010541
+        },
+        "mlp": {
+          "parameters": 37,
+          "heldout_mse_mean": 0.0006970622189388699,
+          "heldout_mse_sd": 0.0005795191096749096,
+          "heldout_mae_mean": 0.013606002386802346
+        },
+        "sigmoid": {
+          "parameters": 2,
+          "heldout_mse_mean": 0.035811823677347074,
+          "heldout_mse_sd": 0.007170549606292666,
+          "heldout_mae_mean": 0.12245083287857247
+        },
+        "static_mixture": {
+          "parameters": 10,
+          "heldout_mse_mean": 0.03602256179379745,
+          "heldout_mse_sd": 0.007160135237713636,
+          "heldout_mae_mean": 0.12261702122118719
+        }
+      }
+    }
+  }
+}
