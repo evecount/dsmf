@@ -90,3 +90,11 @@ it was not tuned away.
   scale/shift methods; multi-region shape change remains untested.
 - No real data, no network activation study, no adaptive-optimizer gate
   test, no Ry experiment, and no novelty/prior-art conclusion.
+
+## Multi-region follow-up
+
+The multi-region test requested in Codex's review is reported separately
+in `MULTI_REGION_RESULTS.md`, with its protocol locked in advance in
+`MULTI_REGION_PROTOCOL.md`. The v1 results above are preserved exactly;
+note FiLM winning v1 with fewer parameters strengthened, not weakened,
+that negative result.

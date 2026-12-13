@@ -39,14 +39,19 @@ Monotonicity is claimed only in `x` with `z` held fixed.
 Python 3 and NumPy only (see `requirements.txt`). From this directory:
 
 ```text
-python3 -m unittest -v test_dsmf.py
+python3 -m unittest -v test_dsmf.py test_multi_region.py
 python3 experiments.py
+python3 multi_region.py
 ```
 
 Experiments rewrite `results/results.json` and `results/curves.csv` and take
 about two minutes, mostly the scalar SGD recovery loops. Seeds, config,
 parameter counts and every run are in the JSON. `RESULTS.md` reports only the
-actual outputs. `RY_NOTE.md` keeps angle encoding separate.
+actual outputs. `RY_NOTE.md` keeps angle encoding separate. The
+multi-region follow-up (three independently context-varying triangular
+regions, protocol locked before the final run) is in
+`MULTI_REGION_PROTOCOL.md` and `MULTI_REGION_RESULTS.md`, raw data in
+`results/multi_region_results.json`; it takes several minutes.
 
 ## Prior art to check before any novelty language
 
